@@ -5,7 +5,7 @@ from exceptions import InvalidAccuracyError, InvalidMatrixError
 
 
 def validate_matrix(
-        matrix: npt.ArrayLike,
+    matrix: npt.ArrayLike,
 ) -> None:
     try:
         array: npt.NDArray = np.asarray(matrix)

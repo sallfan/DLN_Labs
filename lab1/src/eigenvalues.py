@@ -29,6 +29,8 @@ def get_eigenvalues(
     # Main calculation loop
     iterations: int = 0
     while True:
+        if current_squares_sum < accuracy:
+            return current_eigenvalues, current_eigenvectors, current_squares_sum
         for pivot_row in range(matrix.shape[0] - 1):
             for pivot_column in range(pivot_row + 1, matrix.shape[1]):
 
