@@ -15,6 +15,26 @@ def get_eigenvalues(
     npt.NDArray[np.float64],
     np.float64,
 ]:
+    """
+    Calculate the eigenvalues and eigenvectors of a real symmetric matrix
+    using the Jacobi eigenvalue algorithm.
+
+    Args:
+        matrix: A square, real-valued symmetric matrix.
+        accuracy: A positive tolerance used as the convergence criterion.
+
+    Returns:
+        A tuple containing:
+            - A matrix whose diagonal elements approximate the eigenvalues.
+            - A matrix whose columns are the corresponding eigenvectors.
+            - The final sum of squares of the off-diagonal elements.
+
+    Raises:
+        InvalidMatrixError: If the input matrix is invalid.
+        InvalidAccuracyError: If the accuracy value is invalid.
+        ConvergenceError: If the algorithm fails to converge within the maximum number of iterations.
+        NumericalError: If numerical instability is detected.
+    """
     # Validation
     validate_matrix(matrix)
     validate_accuracy(accuracy)
