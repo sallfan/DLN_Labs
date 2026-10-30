@@ -12,3 +12,8 @@ dependencies = [
 python_files = ["test.py", "test_*.py", "*_test.py"]
 python_functions = ["test_*_test", "test_*"]
 python_classes = ["Test*"]
+
+[dependency-groups]
+dev = [
+    "black>=26.10.1",
+]
