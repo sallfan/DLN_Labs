@@ -1,25 +1,33 @@
 import numpy as np
+import numpy.typing as npt
 
 from exceptions import ConvergenceError, NumericalError
 from validation import validate_accuracy, validate_matrix
 
-MAX_ITERATIONS = 100_000
+MAX_ITERATIONS: int = 100_000
 
 
-def get_eigenvalues(matrix, accuracy):
+def get_eigenvalues(
+    matrix: npt.NDArray[np.float64],
+    accuracy: float,
+) -> tuple[
+    npt.NDArray[np.float64],
+    npt.NDArray[np.float64],
+    np.float64,
+]:
     # Validation
     validate_matrix(matrix)
     validate_accuracy(accuracy)
 
     # Init state
-    current_eigenvalues = np.copy(matrix)
-    current_eigenvectors = np.eye(matrix.shape[1])
-    current_squares_sum = np.sum(current_eigenvalues**2) - np.sum(
+    current_eigenvalues: npt.NDArray[np.float64] = np.copy(matrix)
+    current_eigenvectors: npt.NDArray[np.float64] = np.eye(matrix.shape[1])
+    current_squares_sum: np.float64 = np.sum(current_eigenvalues**2) - np.sum(
         np.diag(current_eigenvalues) ** 2
     )
 
     # Main calculation loop
-    iterations = 0
+    iterations: int = 0
     while True:
         for pivot_row in range(matrix.shape[0] - 1):
             for pivot_column in range(pivot_row + 1, matrix.shape[1]):
@@ -27,35 +35,41 @@ def get_eigenvalues(matrix, accuracy):
                 if iterations >= MAX_ITERATIONS:
                     raise ConvergenceError("Maximum number of iterations exceeded.")
 
-                pivot_value = current_eigenvalues[pivot_row, pivot_column]
+                pivot_value: np.float64 = current_eigenvalues[pivot_row, pivot_column]
 
                 if pivot_value == 0:
                     continue
 
                 iterations += 1
 
-                pivot_diagonal_values = [
+                pivot_diagonal_values: list[np.float64] = [
                     current_eigenvalues[pivot_row, pivot_row],
                     current_eigenvalues[pivot_column, pivot_column],
                 ]
 
-                rotation_parameter = (
+                rotation_parameter: np.float64 = (
                     pivot_diagonal_values[1] - pivot_diagonal_values[0]
                 ) / (2 * pivot_value)
 
-                rotation_angle_tangent = 1 / (
+                rotation_angle_tangent: np.float64 = 1 / (
                     rotation_parameter
                     + np.sqrt(rotation_parameter**2 + 1)
                     * (1 if rotation_parameter >= 0 else -1)
                 )
 
-                rotation_angle_cos = 1 / np.sqrt(1 + rotation_angle_tangent**2)
+                rotation_angle_cos: np.float64 = 1 / np.sqrt(
+                    1 + rotation_angle_tangent**2
+                )
 
-                rotation_angle_sin = rotation_angle_tangent * rotation_angle_cos
+                rotation_angle_sin: np.float64 = (
+                    rotation_angle_tangent * rotation_angle_cos
+                )
 
                 # Next state calculation
-                next_eigenvalues = np.copy(current_eigenvalues)
-                next_eigenvectors = np.copy(current_eigenvectors)
+                next_eigenvalues: npt.NDArray[np.float64] = np.copy(current_eigenvalues)
+                next_eigenvectors: npt.NDArray[np.float64] = np.copy(
+                    current_eigenvectors
+                )
 
                 next_eigenvalues[pivot_row, pivot_column] = 0
                 next_eigenvalues[pivot_column, pivot_row] = 0
@@ -95,7 +109,7 @@ def get_eigenvalues(matrix, accuracy):
                         + current_eigenvectors[r, pivot_column] * rotation_angle_cos
                     )
 
-                next_squares_sum = current_squares_sum - 2 * pivot_value**2
+                next_squares_sum: np.float64 = current_squares_sum - 2 * pivot_value**2
 
                 if not np.isfinite(next_squares_sum):
                     raise NumericalError("Numerical instability detected.")
