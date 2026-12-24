@@ -1,0 +1,3 @@
+method,left,right,x_min,f_min,iterations,interval_width
+golden_section,0.0,1.0,0.380321529159,0.328603657469,59,7.563e-13
+derivative_bisection,0.3,0.45,0.380321528824,0.328603657469,39,
